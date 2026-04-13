@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurunank Feed Store — Fresh Corn & Animal Feed</title>
+  <meta name="description" content="Buy fresh corn and quality animal feed online. Direct from our village farm. Bulk orders welcome. Fast local delivery." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌽</text></svg>" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <span class="logo-icon">🌽</span>
+    <div>
+      <div class="logo-text">Gurunank Feed Store</div>
+      <div class="logo-sub">Fresh from the Farm</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="admin.html" style="color:#e8a020">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Fresh <span>Corn</span> &<br>Animal Feed</h1>
+      <p>Quality seasonal feed for your livestock — harvested fresh from our village farm, delivered with care right to your door.</p>
+      <div class="hero-btns">
+        <a href="shop.html" class="btn btn-primary">🌽 Shop Now</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">🌽</div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span>✓ 100% Natural</span>
+  <span>✓ Village Grown</span>
+  <span>✓ Bulk Orders Welcome</span>
+  <span>✓ Cash on Delivery</span>
+  <span>✓ Local Delivery</span>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Our Products</h2>
+      <p>Freshly harvested, best quality feed for your animals</p>
+    </div>
+    <div class="products-grid" id="featured-products"></div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="shop.html" class="btn btn-green">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Why Choose Gurunank?</h2>
+      <p>We bring the farm directly to your door</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <div class="feature-title">100% Natural</div>
+        <div class="feature-text">No chemicals, no additives. Pure farm-grown feed for healthier, happier animals.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <div class="feature-title">Local Delivery</div>
+        <div class="feature-text">We deliver to nearby villages and areas. Bulk orders above 50kg get free delivery.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Fair Prices</div>
+        <div class="feature-text">Direct from our farm — no middlemen. You always pay the best possible price.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <div class="feature-title">Bulk Orders</div>
+        <div class="feature-text">Special discounts for 50kg+ orders. Perfect for large farms and traders.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📲</div>
+        <div class="feature-title">Easy Ordering</div>
+        <div class="feature-text">Order online anytime and pay by cash on delivery or UPI. Simple and trusted.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌾</div>
+        <div class="feature-title">Seasonal Fresh</div>
+        <div class="feature-text">Our stock changes with seasons to always bring you the freshest harvest available.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section testimonial-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:20px;">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Been buying corn feed from Gurunank store for 2 seasons now. My cattle's milk production has improved a lot. Very fresh quality!"</p>
+        <div class="testimonial-author">— Ranjit Singh, Local Farmer</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Ordered 100kg bulk bag. Delivery was fast and the price was much better than market. Will order again next season."</p>
+        <div class="testimonial-author">— Balwinder Kaur, Dairy Farm Owner</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p class="testimonial-text">"Good quality poultry feed at a fair price. My hens are eating well and egg production is up. Recommended to my neighbours too."</p>
+        <div class="testimonial-author">— Harpreet Singh, Poultry Farmer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:#f0e8d8;">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Contact Us</h2>
+      <p>We're always happy to help</p>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:20px; max-width:700px; margin:0 auto;">
+      <div class="testimonial-card">
+        <div style="font-size:32px;margin-bottom:10px;">📞</div>
+        <div style="font-weight:700;margin-bottom:5px;">Call / WhatsApp</div>
+        <div style="color:#4a4a2a;font-size:14px;">+91 XXXXX XXXXX<br>Available 8am–6pm</div>
+      </div>
+      <div class="testimonial-card">
+        <div style="font-size:32px;margin-bottom:10px;">📍</div>
+        <div style="font-weight:700;margin-bottom:5px;">Our Location</div>
+        <div style="color:#4a4a2a;font-size:14px;">Village Store<br>Pickup available daily</div>
+      </div>
+      <div class="testimonial-card">
+        <div style="font-size:32px;margin-bottom:10px;">🕐</div>
+        <div style="font-weight:700;margin-bottom:5px;">Store Hours</div>
+        <div style="color:#4a4a2a;font-size:14px;">Mon–Sat: 8am–6pm<br>Sunday: 9am–1pm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:1rem;">
+        <span class="logo-icon">🌽</span>
+        <div>
+          <div class="logo-text">Gurunank Feed Store</div>
+          <div class="logo-sub">Fresh from the Farm</div>
+        </div>
+      </div>
+      <p>Your trusted village store for fresh corn and quality animal feed. Serving local farmers and households with pride.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="shop.html">Yellow Corn</a></li>
+        <li><a href="shop.html">Cattle Feed Mix</a></li>
+        <li><a href="shop.html">Poultry Grain</a></li>
+        <li><a href="shop.html">Bulk Orders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Gurunank Feed Store · Made with ❤️ for our community</div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><span>🛒</span><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <button class="btn btn-primary" style="width:100%" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <h2>🌽 Place Your Order</h2>
+    <form onsubmit="placeOrder(event)">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="customer-name" placeholder="Your name" required />
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="customer-phone" placeholder="+91 XXXXX XXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>Delivery Address *</label>
+        <textarea id="customer-address" rows="3" placeholder="Village, district, landmark..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="payment-method">
+          <option value="cod">Cash on Delivery</option>
+          <option value="upi">UPI Transfer</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+      </div>
+      <div class="order-summary">
+        <div class="order-summary-title">Order Summary</div>
+        <div id="order-summary-items"></div>
+        <div class="order-summary-total"><span>Total</span><span id="order-summary-total">₹0</span></div>
+      </div>
+      <div class="form-group">
+        <label>Special Notes (optional)</label>
+        <input type="text" id="order-notes" placeholder="Any special instructions..." />
+      </div>
+      <div style="display:flex;gap:10px;margin-top:1rem;">
+        <button type="button" class="btn btn-outline" style="color:#333;border-color:#ccc;" onclick="closeCheckout()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="place-order-btn" style="flex:1">Place Order ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:64px;margin-bottom:1rem;">🎉</div>
+    <h2 style="color:#2d5a1b;">Order Placed!</h2>
+    <p style="margin:1rem 0;color:#4a4a2a;">Thank you! Your order <strong id="success-order-id"></strong> has been received. We'll call you to confirm delivery.</p>
+    <p style="font-size:14px;color:#8a8a6a;margin-bottom:1.5rem;">Total: <strong id="success-total" style="color:#2d5a1b;"></strong></p>
+    <button class="btn btn-primary" onclick="document.getElementById('success-modal').classList.remove('open')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+  // Initialize Firebase (after you add your config in js/app.js)
+  try {
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+  } catch(e) { console.log('Firebase not configured yet'); }
+</script>
+<script src="js/app.js"></script>
+<script>
+  // Render featured products (first 4)
+  const featured = PRODUCTS.slice(0, 4);
+  document.getElementById('featured-products').innerHTML = featured.map(p => `
+    <div class="product-card">
+      <div class="product-img" style="background:${p.bg}">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        ${p.icon}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">₹${p.price}</div>
+            <div class="product-unit">per ${p.unit}</div>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('${p.id}')">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  updateCartUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Gurunank Feed Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌽</text></svg>" />
+  <style>
+    .shop-hero { background: var(--green-dark); padding: 2.5rem 2rem; text-align: center; }
+    .shop-hero h1 { color: var(--cream); font-size: 32px; margin-bottom: 0.5rem; }
+    .shop-hero p { color: var(--green-pale); font-size: 15px; }
+    .filter-bar { background: var(--white); border-bottom: 1px solid var(--cream-dark); padding: 1rem 2rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
+    .filter-btn { padding: 7px 18px; border-radius: 20px; border: 1.5px solid var(--cream-dark); background: var(--white); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; color: var(--text-mid); }
+    .filter-btn:hover, .filter-btn.active { background: var(--green-mid); color: var(--white); border-color: var(--green-mid); }
+    .shop-layout { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .results-count { font-size: 14px; color: var(--text-light); margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <span class="logo-icon">🌽</span>
+    <div>
+      <div class="logo-text">Gurunank Feed Store</div>
+      <div class="logo-sub">Fresh from the Farm</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="admin.html" style="color:#e8a020">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="shop-hero">
+  <h1>🌽 All Products</h1>
+  <p>Fresh corn and quality animal feed — straight from our farm</p>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+  <button class="filter-btn" onclick="filterProducts('corn', this)">🌽 Corn</button>
+  <button class="filter-btn" onclick="filterProducts('feed-mix', this)">🐄 Feed Mixes</button>
+  <button class="filter-btn" onclick="filterProducts('roughage', this)">🍂 Roughage</button>
+  <button class="filter-btn" onclick="filterProducts('bulk', this)">📦 Bulk Deals</button>
+</div>
+
+<div class="shop-layout">
+  <div class="results-count" id="results-count">Showing all 8 products</div>
+  <div class="products-grid" id="all-products"></div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><span>🛒</span><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cart-total-amount">₹0</span></div>
+    <button class="btn btn-primary" style="width:100%" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal">
+    <h2>🌽 Place Your Order</h2>
+    <form onsubmit="placeOrder(event)">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="customer-name" placeholder="Your name" required /></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" id="customer-phone" placeholder="+91 XXXXX XXXXX" required /></div>
+      <div class="form-group"><label>Delivery Address *</label><textarea id="customer-address" rows="3" placeholder="Village, district, landmark..." required></textarea></div>
+      <div class="form-group"><label>Payment Method</label>
+        <select id="payment-method"><option value="cod">Cash on Delivery</option><option value="upi">UPI Transfer</option><option value="bank">Bank Transfer</option></select>
+      </div>
+      <div class="order-summary">
+        <div class="order-summary-title">Order Summary</div>
+        <div id="order-summary-items"></div>
+        <div class="order-summary-total"><span>Total</span><span id="order-summary-total">₹0</span></div>
+      </div>
+      <div class="form-group"><label>Special Notes (optional)</label><input type="text" id="order-notes" placeholder="Any special instructions..." /></div>
+      <div style="display:flex;gap:10px;margin-top:1rem;">
+        <button type="button" class="btn btn-outline" style="color:#333;border-color:#ccc;" onclick="closeCheckout()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="place-order-btn" style="flex:1">Place Order ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:64px;margin-bottom:1rem;">🎉</div>
+    <h2 style="color:#2d5a1b;">Order Placed!</h2>
+    <p style="margin:1rem 0;color:#4a4a2a;">Your order <strong id="success-order-id"></strong> has been received! We'll call you to confirm delivery.</p>
+    <p style="font-size:14px;color:#8a8a6a;margin-bottom:1.5rem;">Total: <strong id="success-total" style="color:#2d5a1b;"></strong></p>
+    <button class="btn btn-primary" onclick="document.getElementById('success-modal').classList.remove('open')">Continue Shopping</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+  try { firebase.initializeApp(firebaseConfig); window.db = firebase.firestore(); } catch(e) {}
+</script>
+<script src="js/app.js"></script>
+<script>
+  let currentFilter = 'all';
+
+  function renderProducts(filter) {
+    const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+    document.getElementById('results-count').textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+    document.getElementById('all-products').innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <div class="product-img" style="background:${p.bg}">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          ${p.icon}
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <div>
+              <div class="product-price">₹${p.price}</div>
+              <div class="product-unit">per ${p.unit}</div>
+            </div>
+            <button class="add-to-cart" onclick="addToCart('${p.id}')">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  renderProducts('all');
+  updateCartUI();
+</script>
+</body>
+</html>

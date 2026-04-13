@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Gurunank Feed Store</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-icon">🌽</span>
+      <div>
+        <div class="logo-en">Gurunank Feed Store</div>
+        <div class="logo-pa">ਗੁਰੂਨਾਨਕ ਫੀਡ ਸਟੋਰ</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">🛒 <span id="cart-count">0</span></a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop / ਦੁਕਾਨ</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Our Shop <span class="pa-sub">ਸਾਡੀ ਦੁਕਾਨ</span></h1>
+  <p>Fresh corn & animal feed — direct from our farm</p>
+</div>
+
+<section class="shop-section">
+  <div class="container">
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('corn', this)">Corn / ਮੱਕੀ</button>
+      <button class="filter-btn" onclick="filterProducts('cattle', this)">Cattle Feed / ਪਸ਼ੂ ਚਾਰਾ</button>
+      <button class="filter-btn" onclick="filterProducts('poultry', this)">Poultry / ਮੁਰਗੀ</button>
+    </div>
+    <div class="products-grid" id="shopProducts"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom"><p>© 2026 Gurunank Feed Store · Made with ❤️ in Punjab</p></div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderShopProducts('all');
+  updateCartCount();
+</script>
+</body>
+</html>
