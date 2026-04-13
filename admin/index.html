@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Gurunank Feed Store</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🌽</div>
+    <h2>Admin Login</h2>
+    <p>ਗੁਰੂਨਾਨਕ ਫੀਡ ਸਟੋਰ</p>
+    <form onsubmit="adminLogin(event)">
+      <input type="password" id="adminPass" placeholder="Enter admin password" required>
+      <button type="submit" class="btn-primary full-width">Login / ਲੌਗਇਨ</button>
+    </form>
+    <p class="login-hint">Default password: admin123 (change in js/admin.js)</p>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDash" style="display:none">
+  <nav class="admin-nav">
+    <div class="admin-logo">🌽 Admin Panel</div>
+    <div class="admin-nav-links">
+      <button onclick="showTab('orders')" class="tab-btn active" id="tab-orders">📦 Orders</button>
+      <button onclick="showTab('products')" class="tab-btn" id="tab-products">🌽 Products</button>
+      <button onclick="showTab('stats')" class="tab-btn" id="tab-stats">📊 Stats</button>
+    </div>
+    <button onclick="adminLogout()" class="logout-btn">Logout</button>
+  </nav>
+
+  <!-- ORDERS TAB -->
+  <div id="orders-tab" class="admin-tab">
+    <div class="admin-section-head">
+      <h2>Orders <span class="pa-sub">ਆਰਡਰ</span></h2>
+      <div class="order-filters">
+        <button class="filter-btn active" onclick="filterOrders('all', this)">All</button>
+        <button class="filter-btn" onclick="filterOrders('pending', this)">Pending</button>
+        <button class="filter-btn" onclick="filterOrders('confirmed', this)">Confirmed</button>
+        <button class="filter-btn" onclick="filterOrders('delivered', this)">Delivered</button>
+      </div>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+
+  <!-- PRODUCTS TAB -->
+  <div id="products-tab" class="admin-tab" style="display:none">
+    <div class="admin-section-head">
+      <h2>Manage Products <span class="pa-sub">ਉਤਪਾਦ ਪ੍ਰਬੰਧਨ</span></h2>
+      <button class="btn-primary" onclick="showAddProduct()">+ Add Product</button>
+    </div>
+    <div id="adminProductsList"></div>
+
+    <!-- Add/Edit Product Form -->
+    <div id="productForm" style="display:none" class="product-form-card">
+      <h3 id="productFormTitle">Add New Product</h3>
+      <form onsubmit="saveProduct(event)">
+        <input type="hidden" id="pf-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name (English)</label>
+            <input type="text" id="pf-name" required placeholder="e.g. Yellow Corn">
+          </div>
+          <div class="form-group">
+            <label>Product Name (Punjabi)</label>
+            <input type="text" id="pf-name-pa" placeholder="e.g. ਪੀਲੀ ਮੱਕੀ">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₹ per kg)</label>
+            <input type="number" id="pf-price" required placeholder="18">
+          </div>
+          <div class="form-group">
+            <label>Unit</label>
+            <select id="pf-unit">
+              <option value="kg">Per kg</option>
+              <option value="quintal">Per quintal</option>
+              <option value="bag">Per bag</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="pf-category">
+            <option value="corn">Corn</option>
+            <option value="cattle">Cattle Feed</option>
+            <option value="poultry">Poultry Feed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="pf-desc" rows="3" placeholder="Product description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Emoji Icon</label>
+          <input type="text" id="pf-emoji" placeholder="🌽" maxlength="2">
+        </div>
+        <div class="form-group">
+          <label>In Stock?</label>
+          <select id="pf-stock">
+            <option value="true">Yes - In Stock</option>
+            <option value="false">No - Out of Stock</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Save Product</button>
+          <button type="button" onclick="cancelProductForm()" class="btn-outline-dark">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STATS TAB -->
+  <div id="stats-tab" class="admin-tab" style="display:none">
+    <div class="admin-section-head">
+      <h2>Store Statistics <span class="pa-sub">ਅੰਕੜੇ</span></h2>
+    </div>
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="recent-orders-wrap">
+      <h3>Recent Orders</h3>
+      <div id="recentOrdersStats"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

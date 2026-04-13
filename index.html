@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurunank Feed Store</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-icon">🌽</span>
+      <div>
+        <div class="logo-en">Gurunank Feed Store</div>
+        <div class="logo-pa">ਗੁਰੂਨਾਨਕ ਫੀਡ ਸਟੋਰ</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">
+        🛒 <span id="cart-count">0</span>
+      </a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop / ਦੁਕਾਨ</a>
+    <a href="#about">About / ਸਾਡੇ ਬਾਰੇ</a>
+    <a href="#contact">Contact / ਸੰਪਰਕ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌾 Fresh Harvest 2026</div>
+    <h1>Premium Corn<br>& Animal Feed</h1>
+    <p class="hero-pa">ਤਾਜ਼ਾ ਮੱਕੀ ਅਤੇ ਪਸ਼ੂ ਚਾਰਾ</p>
+    <p class="hero-sub">Straight from our village farm — natural, fresh, and affordable for your livestock</p>
+    <div class="hero-btns">
+      <a href="shop.html" class="btn-primary">Shop Now / ਹੁਣੇ ਖਰੀਦੋ</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Happy Farmers</span></div>
+      <div class="stat"><strong>10+</strong><span>Years in Business</span></div>
+      <div class="stat"><strong>100%</strong><span>Natural Feed</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-emoji">🌽</div>
+      <div class="floating f1">🐄</div>
+      <div class="floating f2">🐔</div>
+      <div class="floating f3">🌾</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span>✓ 100% Natural</span>
+  <span>✓ Village Grown</span>
+  <span>✓ Bulk Orders Welcome</span>
+  <span>✓ Fast Local Delivery</span>
+  <span>✓ Cash on Delivery</span>
+  <span>✓ Razorpay Secure</span>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Products <span class="pa-sub">ਸਾਡੇ ਉਤਪਾਦ</span></h2>
+      <p>Fresh, natural feed for your animals — best quality, best price</p>
+    </div>
+    <div class="products-grid" id="featuredProducts"></div>
+    <div class="text-center mt-2">
+      <a href="shop.html" class="btn-primary">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <h2>About Us <span class="pa-sub">ਸਾਡੇ ਬਾਰੇ</span></h2>
+      <p>Gurunank Feed Store has been serving farmers across our village and nearby areas for over 10 years. We grow and sell the freshest seasonal corn and animal feed, straight from our farm to your door.</p>
+      <p>We believe in honest prices, natural products, and building long-term relationships with our farming community.</p>
+      <div class="about-features">
+        <div class="af"><span>🌱</span> No chemicals or additives</div>
+        <div class="af"><span>🚚</span> Delivery to nearby villages</div>
+        <div class="af"><span>💰</span> Bulk discounts available</div>
+        <div class="af"><span>📞</span> WhatsApp ordering available</div>
+      </div>
+    </div>
+    <div class="about-img">
+      <div class="about-card">
+        <div class="ac-icon">🌽</div>
+        <div class="ac-text">
+          <strong>Gurunank Feed Store</strong>
+          <span>ਗੁਰੂਨਾਨਕ ਫੀਡ ਸਟੋਰ</span>
+          <p>Trusted by 500+ farmers since 2014</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Contact Us <span class="pa-sub">ਸੰਪਰਕ ਕਰੋ</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="ci"><span>📞</span><div><strong>Phone / WhatsApp</strong><p>+91 XXXXX XXXXX</p></div></div>
+        <div class="ci"><span>📍</span><div><strong>Location</strong><p>Village, Punjab, India</p></div></div>
+        <div class="ci"><span>🕐</span><div><strong>Hours</strong><p>Mon–Sat: 8am – 6pm</p></div></div>
+        <div class="ci"><span>📦</span><div><strong>Bulk Orders</strong><p>Min 50kg for delivery</p></div></div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <h3>Send a Message</h3>
+        <input type="text" placeholder="Your Name / ਤੁਹਾਡਾ ਨਾਮ" required>
+        <input type="tel" placeholder="Phone Number / ਫ਼ੋਨ ਨੰਬਰ" required>
+        <textarea placeholder="Your message / ਤੁਹਾਡਾ ਸੁਨੇਹਾ" rows="4"></textarea>
+        <button type="submit" class="btn-primary">Send Message / ਭੇਜੋ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo-en">🌽 Gurunank Feed Store</div>
+      <div class="logo-pa">ਗੁਰੂਨਾਨਕ ਫੀਡ ਸਟੋਰ</div>
+      <p>Fresh corn & animal feed from our village farm</p>
+    </div>
+    <div class="footer-links">
+      <strong>Quick Links</strong>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="admin/index.html">Admin</a>
+    </div>
+    <div class="footer-links">
+      <strong>Products</strong>
+      <a href="shop.html">Yellow Corn</a>
+      <a href="shop.html">Corn Husk</a>
+      <a href="shop.html">Cattle Feed</a>
+      <a href="shop.html">Poultry Mix</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Gurunank Feed Store · Made with ❤️ in Punjab</p>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderFeaturedProducts();
+  updateCartCount();
+</script>
+</body>
+</html>
